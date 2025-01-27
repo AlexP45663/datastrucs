@@ -5,6 +5,6 @@ priority_request_queue: list[tuple[int, bool]] = [(0,True)]# creates the priorit
 
 
 while priority_request_queue: 
-
+    pass
 
     
