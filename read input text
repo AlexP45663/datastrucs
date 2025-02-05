@@ -12,4 +12,4 @@ for line in lines:
         requests.append([int(number) for number in line])
 
 
-return(floors, capacity, requests)
+
