@@ -1,0 +1,15 @@
+def read_input():
+    input = open("input.txt", "r")
+    lines = input.readlines()
+    floors_cap = lines[1].strip().split(",")
+    floors = int(floors_cap[0])
+    capacity = int(floors_cap[1])
+    requests = []
+    for line in lines:
+        if ":" in line:
+            line = line.strip().split(": ")
+            line = line[1].strip().split(", ")
+            requests.append([int(number) for number in line])
+    return(floors, capacity, requests)
+
+
