@@ -1,8 +1,23 @@
-direction = True 
-current_floor = 0
-priority_request_queue: list[tuple[int, bool]] = [(0,True)]# creates the priority queue and sets it to have the variables types of integers nd booleans
+
+#Scan
+while True:
+    up = True
+    CurrentFloor =0
+    stopped = True
+    queue = []
+    top = 5
+    while queue.count is not 0:
+        #####
+        
+        if(CurrentFloor == 0):
+            up = True
+        elif(CurrentFloor == top):
+            up = False
+        ### queuue stuff
 
 
 
-while priority_request_queue: 
-    pass
+        if(up == True):
+            floor = floor+ 1
+        elif(up == False):
+            floor = floor+1            
