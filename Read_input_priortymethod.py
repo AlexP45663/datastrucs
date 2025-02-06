@@ -7,18 +7,20 @@ def read_input():
         requests = []
         del lines[0:4]
         for i in range (0, floors):
-            requests.append([])
             floor = []
             try:
                 line = lines[i].strip().split(":")
+               # print(line[1])
                 line = line[1].strip().split(",")
+               # print(line)
                 for number in line:
+                    floor.append(int(number))
                    
             except ValueError:
                 pass
-            requests.append[]
+            requests.append(floor)
         print(requests)
-
+        return requests
 
 
 read_input()
