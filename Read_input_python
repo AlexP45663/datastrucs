@@ -23,6 +23,7 @@ def read_input():
             requests[i].append(up)
             requests[i].append(down)
         print(requests)
+        return requests
 
 
 
