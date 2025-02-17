@@ -3,7 +3,7 @@ import random
 def create_input_file(): 
     #Generating a random number of floors and capacity
     floors = random.randint(1, 100) 
-    capacity = random.randint(1, 100) 
+    capacity = random.randint(4, 20) 
     #Creating a new file 
     with open("input.txt", "w") as file:
         file.write("# Number of Floors, Capacity\n")
