@@ -65,8 +65,8 @@ capacity = 3  # Maximum capacity of the elevator
 
 start_floor = 1 # Start at floor 3 (1-based)
 capacity = 3  # Maximum capacity of the elevator
-import QUEUE,Read_input_python
-requests = QUEUE.read_input()
+import ReadforSSTFVerson,Read_input_python
+requests = ReadforSSTFVerson.read_input()
 capacity = Read_input_python.read_input()[0]
 
 sequence, total_time = sstf_elevator_system(requests, start_floor, capacity)
