@@ -1,3 +1,20 @@
 DEFINE read input 
     READ  the input.txt file 
-        Spe
+        Seperate the file into its lines 
+        Split line 2 into the number of floors and the lift capcaity
+        INITALIZE the requests array 
+        remove the first 5 lines as they are no longer needed
+        FOR loop through the floors
+            INITALIZE and empty double ended queue
+            TRY 
+                get the line number and request of each line 
+                FOR loop through the requests in the line 
+                    IF the request is greater than the current floor add it to the queue
+                    ELSE it means the request is below the current floor so add it to the left of the queue and have it be negatives
+            EXCEPT 
+                this means we have cleare all the requests for the given floor
+            add the requests for the given floor to the requests array to make it a 2D array
+
+        RETRUN the lift capcaity and the requests 
+
+        
