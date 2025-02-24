@@ -62,5 +62,5 @@ DEFINE the look functionm to take in the current floor as a integer, the capacit
 
 
 INITALIZE the lift array and turn it tinot a heap   
-Read in the sizeo f the lift and requests for the given lift  
+Read in the sizeof the lift and requests for the given lift  
 Call the look function and pass in the starting floor, direction, requests and the lift heap
