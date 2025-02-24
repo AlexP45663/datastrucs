@@ -1,0 +1,3 @@
+DEFINE read input 
+    READ  the input.txt file 
+        Spe
