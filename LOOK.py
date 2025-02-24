@@ -3,7 +3,7 @@ import heapq
 from collections import deque
 import sys
 from SCAN import isEmpty
-sys.setrecursionlimit(2000)
+sys.setrecursionlimit(3000)
 
 def requestsInDirection(floor: int, direction:str, requests:list) -> bool:
     found = False
