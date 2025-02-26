@@ -3,7 +3,7 @@ import heapq
 from collections import deque
 import sys
 from SCAN import isEmpty
-sys.setrecursionlimit(3000)
+sys.setrecursionlimit(10000)
 
 def requestsInDirection(floor: int, direction:str, requests:list) -> bool:
     found = False
@@ -32,13 +32,16 @@ def requestsInDirection(floor: int, direction:str, requests:list) -> bool:
 
 def look(curr_floor: int, capacity: int,  direction: str, requests: list, liftQueue,floor_counter: int) -> None:
     
-
+    x= 0
     print(f"Elevator is on floor: {curr_floor + 1}. the elevator currently has: {len(liftQueue)} passengers. this floor has {len(requests[curr_floor])} people wating")
 
 
     if ((isEmpty(requests)) and (len(liftQueue) == 0)): #base case: there are no remaining requests and no one is inside the elevator
         print("done")
-    
+        x= floor_counter
+        f = open("Results.txt", "a")
+        f.writelines(f"{x},")
+        f.close()    
 
     else:
 
@@ -138,6 +141,7 @@ def look(curr_floor: int, capacity: int,  direction: str, requests: list, liftQu
     
         print(floor_counter)
         look(next_floor, capacity, direction, requests, liftQueue,floor_counter=floor_counter+1)
+        
             
     
 if __name__ == "__main__":
@@ -146,4 +150,4 @@ if __name__ == "__main__":
 
 
     capacity, requests = read_input()
-    look(0, capacity, "up", requests, elevator, 0)
+    (look(0, capacity, "up", requests, elevator, 0))

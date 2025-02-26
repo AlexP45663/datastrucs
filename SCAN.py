@@ -2,7 +2,7 @@ from Read_input_python import read_input
 import heapq
 from collections import deque
 import sys
-sys.setrecursionlimit(5000)
+sys.setrecursionlimit(10000)
 
 
 
@@ -32,6 +32,11 @@ def scan(curr_floor: int, capacity: int,  direction: str, requests: list, liftQu
 
     if ((isEmpty(requests)) and (len(liftQueue) == 0)): #base case: there are no remaining requests and no one is inside the elevator
         print("done")
+        x= floors_traversed
+        f = open("Results.txt", "w")
+        f.writelines(f"{x},")
+        f.close()    
+
     
 
     else:

@@ -1,3 +1,9 @@
+def custom_min(list,check):
+    curr = list[0]
+    for val in list:
+         if abs (check- val) < abs (check - curr):
+            curr = val
+    return curr
 
 def sstf_elevator_system(requests, start_floor, capacity):
     # Adjust the start floor to be 0-based
@@ -59,7 +65,8 @@ def sstf_elevator_system(requests, start_floor, capacity):
             else:
                 # No lower floors, switch direction (or handle as needed)
                 Up = True
-                closest_stop = min(possible_stops, key=lambda f: abs(current_floor - f))  
+                closest_stop = min(possible_stops, key=lambda f: abs(current_floor - f)) 
+ 
  
         elif(Up == True and dropOff == 0): #Scan DOwn
             higher_floors =[]
@@ -68,6 +75,7 @@ def sstf_elevator_system(requests, start_floor, capacity):
                     higher_floors.append(i)
             if higher_floors:  # If there are valid options
                 closest_stop = min(higher_floors, key=lambda f: abs(current_floor - f))
+
             else:
                 # No higher floors, switch direction (or handle as needed)
                 Up = False 
