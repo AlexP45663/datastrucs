@@ -2,7 +2,7 @@ from Read_input_python import read_input
 import heapq
 from collections import deque
 import sys
-sys.setrecursionlimit(2000)
+sys.setrecursionlimit(5000)
 
 
 
@@ -24,7 +24,7 @@ def isEmpty(pList: list) -> bool:
     return empty
 
 
-def scan(curr_floor: int, capacity: int,  direction: str, requests: list, liftQueue):
+def scan(curr_floor: int, capacity: int,  direction: str, requests: list, liftQueue, floors_traversed:int):
     
 
     print(f"Elevator is on floor: {curr_floor + 1}. the elevator currently has: {len(liftQueue)} passengers. this floor has {len(requests[curr_floor])} people wating")
@@ -118,9 +118,9 @@ def scan(curr_floor: int, capacity: int,  direction: str, requests: list, liftQu
             direction = "down"
             next_floor = nFloors -1
     
+        print(floors_traversed)
+        scan(next_floor, capacity, direction, requests, liftQueue,floors_traversed=floors_traversed+1)
         
-        scan(next_floor, capacity, direction, requests, liftQueue)
-            
     
 if __name__ == "__main__":
     elevator = []
@@ -128,4 +128,4 @@ if __name__ == "__main__":
 
 
     capacity, requests = read_input()
-    scan(0, capacity, "up", requests, elevator)
+    scan(0, capacity, "up", requests, elevator,0)

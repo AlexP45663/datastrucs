@@ -16,7 +16,6 @@ def sstf_elevator_system(requests, start_floor, capacity):
             #if adjusted_floor not in adjusted_requests:  # Avoid duplicates
             adjusted_requests.append(adjusted_floor)
         floor_requests[i] = adjusted_requests
-
     while any(floor_requests.values()) or elevator:
         # If the elevator is full, prioritize drop-offs
         if len(elevator) == capacity:
@@ -25,7 +24,8 @@ def sstf_elevator_system(requests, start_floor, capacity):
                 if floor not in possible_stops:
                     possible_stops.append(floor)
             dropOff = capacity + capacity
-        elif dropOff > capacity:
+        elif dropOff > capacity: # the drop off counter is to prevent people being in the elevator for a long time, so it prioritises
+            # drop offs after the max has been reached, this doesnt stop people from getting on however 
             possible_stops = []
             for floor in elevator:
                 if floor not in possible_stops:
@@ -48,17 +48,24 @@ def sstf_elevator_system(requests, start_floor, capacity):
 
         # Filter to only floors above current floor (SCAN)
         
-        if(Up == False and dropOff == 0):#Scan UP 
-            lower_floors = [f for f in possible_stops if f < current_floor]
+        if(Up == False and dropOff == 0):#Scan UP  Needs to drop off everyon  before it goes up or down, 
+            #this is to prevent areas getting isolated while the elevator isnt full
+            lower_floors = []
+            for i in possible_stops:
+                if i< current_floor:
+                    lower_floors.append(i)
             if lower_floors:  # If there are valid options
                 closest_stop = min(lower_floors, key=lambda f: abs(current_floor - f))
             else:
                 # No lower floors, switch direction (or handle as needed)
                 Up = True
                 closest_stop = min(possible_stops, key=lambda f: abs(current_floor - f))  
-
+ 
         elif(Up == True and dropOff == 0): #Scan DOwn
-            higher_floors = [f for f in possible_stops if f > current_floor]
+            higher_floors =[]
+            for i in possible_stops:
+                if i> current_floor:
+                    higher_floors.append(i)
             if higher_floors:  # If there are valid options
                 closest_stop = min(higher_floors, key=lambda f: abs(current_floor - f))
             else:
@@ -67,8 +74,7 @@ def sstf_elevator_system(requests, start_floor, capacity):
                 closest_stop = min(possible_stops, key=lambda f: abs(current_floor - f))  
         else: 
             closest_stop = min(possible_stops, key=lambda f: abs(current_floor - f))
-        #closest_stop = min(possible_stops, key=lambda f: abs(current_floor - f))
-        # Move the elevator to the closest stop
+  
         seek_sequence.append(closest_stop)
         total_seek_time += abs(current_floor - closest_stop)
         current_floor = closest_stop
@@ -96,9 +102,14 @@ def sstf_elevator_system(requests, start_floor, capacity):
             print(f"Picked up passengers at floor {current_floor + 1}")  # Convert back to 1-based
 
         # Display the current state
-        print(f"Current floor: {current_floor + 1}, Elevator: {[f + 1 for f in elevator]}")  # Convert back to 1-based for display
-
-    return [f + 1 for f in seek_sequence], total_seek_time  # Convert back to 1-based for the final result
+        printL = []
+        for i in elevator:
+            printL.append(i+1)
+        print(f"Current floor: {current_floor + 1}, Elevator: {printL}")  # Convert back to 1-based for display
+    printS = []
+    for i in seek_sequence:
+        printS.append(i+1)
+    return  printS, total_seek_time  # Convert back to 1-based for the final result
 
 # Example input (1-based floors)
 requests = [
@@ -110,14 +121,13 @@ requests = [
     []       # Floor 6 (0-based: 5): No requests
 ]
 
-capacity = 3  # Maximum capacity of the elevator
 
 start_floor = 1 # Start at floor 3 (1-based)
 capacity = 3  # Maximum capacity of the elevator
 import ReadforSSTFVerson,Read_input_python
 requests = ReadforSSTFVerson.read_input()
 capacity = Read_input_python.read_input()[0]
-
+print()
 sequence, total_time = sstf_elevator_system(requests, start_floor, capacity)
 print("\nSeek Sequence:", sequence)
 print("Total Seek Time:", total_time)
