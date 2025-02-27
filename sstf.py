@@ -23,11 +23,18 @@ def twoDarrayEmpty(list):
 
 
 def sstf_elevator_system(requests, start_floor, capacity):
-    current_floor = start_floor -1
+    current_floor =  -1
     total_seek_time = 0
     seek_sequence = []
     elevator = []  
     dropOff = 0
+    Upcount =0
+    DownCount = 0
+    elsecount =0
+    x1 = 0
+    x2= 0
+    x3 =0
+    
     Up = True
     floor_requests = []
     for i in range(len(requests)):
@@ -40,6 +47,7 @@ def sstf_elevator_system(requests, start_floor, capacity):
     while twoDarrayEmpty(floor_requests) == False or elevator:
         if len(elevator) == capacity:# to prevent issues where the elevator will keep trying to pick people up when its full
             possible_stops = []
+            x1= x1+1
             for floor in elevator:  
                 if floor not in possible_stops:
                     possible_stops.append(floor)
@@ -47,19 +55,21 @@ def sstf_elevator_system(requests, start_floor, capacity):
         elif dropOff > capacity: # the drop off counter is to prevent people being in the elevator for a long time, so it prioritises
             # drop offs after the max has been reached, this doesnt stop people from getting on however 
             possible_stops = []
+            x2 =x2+1
             for floor in elevator:
                 if floor not in possible_stops:
                     possible_stops.append(floor)
             dropOff = dropOff-1
         else:# when there is room for picking people up, it adds floors that the people in the elevator dont need to go to,
             dropOff = 0
+            x3=x3+1
             possible_stops = []
             for floor in elevator:  
                 if floor not in possible_stops:
                     possible_stops.append(floor)
             for target in range(len(floor_requests)-1): 
                 if target not in possible_stops:
-                    if(len(floor_requests[target])>0):
+                    if(len(floor_requests[target])>0): 
                         possible_stops.append(target)
                
 
@@ -68,38 +78,45 @@ def sstf_elevator_system(requests, start_floor, capacity):
         elevator = sort_by_closest(elevator,current_floor)
         possible_stops = sort_by_closest(possible_stops,current_floor)
         # scan elements 
-        if(Up == False and dropOff == 0):#Scan UP  Needs to drop off everyon  before it goes up or down, 
+        
+        if(Up == False and dropOff == 0):#Scan Down  Needs to drop off everyon  before it goes up or down, 
             #this is to prevent areas getting isolated while the elevator isnt full
+            
             lower_floors = []
             for i in possible_stops:
                 if i< current_floor:
                     lower_floors.append(i)
             if lower_floors:   
+                Upcount= Upcount+1
                 closest_stop = custom_min(lower_floors,current_floor)
             else:
                
                 Up = True
                 closest_stop = custom_min(possible_stops,current_floor)
  
-        elif(Up == True and dropOff == 0): #Scan DOwn
+        elif(Up == True and dropOff == 0): #Scan Up
             higher_floors =[]
             for i in possible_stops:
                 if i> current_floor:
                     higher_floors.append(i)
             if higher_floors: 
+                DownCount = DownCount+1
                 closest_stop = custom_min(higher_floors,current_floor)
             else:
                
                 Up = False 
                 closest_stop = custom_min(possible_stops,current_floor)
         else: 
+            elsecount= elsecount+1
             closest_stop = custom_min(possible_stops,current_floor)
         
-        #closest_stop = custom_min(possible_stops,current_floor)
 
 
         seek_sequence.append(closest_stop)
-        total_seek_time += abs(current_floor - closest_stop)
+        if(current_floor>=0):
+            total_seek_time += abs(current_floor - closest_stop)
+        else:
+            total_seek_time# first floor, so it wont move, 
         current_floor = closest_stop
 
         #Dropping passengers off
@@ -133,6 +150,15 @@ def sstf_elevator_system(requests, start_floor, capacity):
     printS = []
     for i in seek_sequence:
         printS.append(i+1)# Needs to convert back to the bottom floor being 1
+    print(f"x1:{x1}")
+    print(f"x2:{x2}")
+    print(f"x3:{x3}")
+    print(f"Upcount:{Upcount}")
+    print(f"Downcount:{DownCount}")
+    print(f"Elsecount:{elsecount}")
+
+
+
     return  printS, total_seek_time 
 
 

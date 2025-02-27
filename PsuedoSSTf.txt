@@ -1,7 +1,7 @@
 FUNCTION custom_min(list, check):
     TRY:
         REMOVE check FROM list
-    EXCEPT:
+    EXCEPT: 
         check = check  # No change if check is not in list
     SET closest = list[0]
     FOR each val IN list:

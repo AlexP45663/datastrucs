@@ -2,7 +2,7 @@ import LOOK,SCAN,sstf
 import create_input_file
 Scores = []
 
-for i in range(20):
+for i in range(50):
     
     f = open("Results.txt","w")
     pass
