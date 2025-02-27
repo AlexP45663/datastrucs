@@ -1,0 +1,66 @@
+IMPORT nessecary functions 
+INCREASE the recusion limit 
+
+
+DEFINE requestsInDirection, takes in the floor as an integer, direction as a string and requests as a list)
+    SET found to be FALSE
+    IF the direction that the lift is moving is up 
+        WHILE found is false and the current floor is less than the top floor 
+            IF the request list is not empty then it means that there is still work for the lift to do so set Found to be true 
+            increase the floor value by one to move the lift up 
+    ELSE 
+        WHILE the lift has not yet found the next request and the current floor is greater than 0
+            IF there requests lift is not equal to 0 
+            reudece the flor value by one to move the lift down
+
+    return the found vale, to show if there are still requests that need to be attneded to
+
+DEFINE the look functionm to take in the current floor as a integer, the capacity as an integerm the direction as a string, requests as a list and the lift queue as the list of all the requests 
+    IF the requests list is empty and the liftqueue is empty then it means that there is no more requests to deliver one
+        ELSE 
+        IF the direction is up  then the lift will step by +1 to the higher floor
+        ELSE it will step -1 to the lower floor
+
+        INITALIZE  the offcount vairable and set it to 0
+        INITALIZE done to FALSE
+
+        WHILE the people in the lift are checked against whether they are getting off at the next 
+            IF the liftQueue is not empty 
+                gets the absolute value of the next personin the lift queues destionation due to downward values being stored as negatives
+                IF next floor is equal to the one which the person wants to get out at 
+                    using pop remove the person form lift queue and increase the off count by one 
+                ELSE set done to TRUE as all the passengarrs have been checked
+
+        INITALIZE noRequests as FALSE 
+        INITALIZE oncount to 0
+        WHILE to capacity of the lift is less than its max cappacity and there are requests that still haven't been furfilled
+
+            IF the number of requests on the current for is 0 then set noRequests to True as that floor has been attented to 
+
+            ELSE 
+                IF the current direction is up 
+                    Use POP to get the next request at the floor the lift is currently on
+                    IF the request is less than 0, then it means that it is a floor going down, as the lift is moing up add this back into the reuqests queue
+                    ELSE it means that the request is on the direction of the lift path so push the request ontop of the request heap and increment the oncout by one 
+                ELSE it means the lift is heading down 
+                    POP the next request from the left as down requests are added to the start of the queue
+                    IF the current request is greater than one, then there will be not more down requests on this floor
+                        Add the request back to the list and set noRequest to True 
+                    ELSE it means that the request is on the direction of the lift path so push the request ontop of the request heap and increment the oncout by one 
+    
+        INCREMENT the nextfloor by the step variable 
+        set the number of floors to be the length of the reuqets that we have 
+
+
+        IF the next floor is -1 then we know that we have reached the ground floor and so set the next floor to 0 and the direction to up 
+        ELIF we know that we are at the top of the building so be set the next floor to the number of floors -1 and the diection to down 
+        ELIF check if the lift is empty
+            IF there are not any requests in the direction the lfit is moving 
+                swap around the direction that the lift is moving 
+
+        recusivley call the look function so it now takes care of the requests in the other direction
+
+
+INITALIZE the lift array and turn it tinot a heap   
+Read in the sizeof the lift and requests for the given lift  
+Call the look function and pass in the starting floor, direction, requests and the lift heap
