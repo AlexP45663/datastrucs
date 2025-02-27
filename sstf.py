@@ -142,10 +142,11 @@ if __name__ == "__main__":
     requests = ReadforSSTFVerson.read_input()
     capacity = Read_input_python.read_input()[0]
 
+    
     sequence, total_time = sstf_elevator_system(requests, start_floor, capacity)
     print("\nSeek Sequence:", sequence)
     print("Total Seek Time:", total_time)
     x= total_time
     f = open("Results.txt", "a")
-    f.writelines(f"{x}\n")
+    f.writelines(f"{x},         {capacity},        {len(requests)}\n")
     f.close()    
