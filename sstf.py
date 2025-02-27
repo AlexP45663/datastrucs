@@ -20,6 +20,8 @@ def twoDarrayEmpty(list):
         if(len(i)>0):
             return False
     return True
+
+
 def sstf_elevator_system(requests, start_floor, capacity):
     current_floor = start_floor -1
     total_seek_time = 0
