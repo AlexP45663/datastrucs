@@ -70,7 +70,7 @@ class Queue:
             self.size -= 1
             return data
         
-    def size(self) -> int:
+    def getSize(self) -> int:
         """
         Returns the number of elements in the queue
 
@@ -91,5 +91,4 @@ class Queue:
         else:
             return self.tail.getData()
         
-
 

@@ -66,6 +66,44 @@ class PriorityQueue:
             temp = self.array[indexA]
             self.array[indexA] = self.array[indexB]
             self.array[indexB] = temp
+    
+    def __heapify(self, i: int) -> None:
+        """
+        Private recursive method to re arange the heap after a pop so that each child node is smaller than it's parent node
+
+        Args:
+            i (int): the index of the parent node
+
+        """
+        
+        #getting the indexes of the two children
+        left_i = self.__getLeftChildIndex(i)
+        right_i = self.__getRightChildIndex(i)
+        
+        #checking that the left index is not out of range for our heap. if it is bigger than or equal to size, it may be out of range of the array or the value stored at it is None
+        if left_i < self.size:
+
+            #same check on the right index, left is checked first as the right index is always bigger than the left and so if the left is bigger than or equal to size, so is the right one
+            if right_i < self.size:
+
+                #finding the smallest value out of the two children and storing it's index
+                if self.array[right_i] < self.array[left_i]:
+                    min = right_i
+                else:
+                    min = left_i
+            
+            else:
+                #if a left child exists but a right does not, the left is the min
+                min = left_i
+            
+            #if the minimum of the two children is lesser than the parent, they are swapped, the new i is set to the old min and the function calls itself again until no more swaps occur
+            if self.array[min] < self.array[i]:
+                self.__swap(min, i)
+                i = min
+                self.__heapify(i)
+
+        
+        
 
     def push(self, data: int) -> None:
         """
@@ -84,22 +122,26 @@ class PriorityQueue:
             curr_i = self.size
             self.array[curr_i] = data
             self.size += 1
+           
+
 
 
             done = False
           
             #loop until the parent of the current node is not larger than it
             while not done:
-                
+               
+           
                 #if the curr_i is 0 then it is at the root of the tree and therefore we are done 
                 if(curr_i == 0):
                     done = True
                 #if the element and the current index is smaller than the element at it's parent index, we swap the two elements
                 elif (self.array[curr_i] < self.array[self.__getParentIndex(curr_i)]):
-                    parent_i = self.__getParentIndex(curr_i)
-                    self.__swap(curr_i, parent_i)
+                    
+        
+                    self.__swap(curr_i, self.__getParentIndex(curr_i))
                     #then we set the current index to be the old parent index
-                    curr_i = parent_i
+                    curr_i = self.__getParentIndex(curr_i)
                 else:
                     done = True
                 
@@ -120,35 +162,20 @@ class PriorityQueue:
         #decreasing the size by one
         self.size -= 1
         
+        
         #setting the root of the heap to be the last value in the heap
         self.array[0] = self.array[self.size]
         #setting the old location of the alue we just set as the root to None
         self.array[self.size] = None
 
-        done = False
-        curr_i = 0
-        while not done:
-            
-            # getting the indexes of the left and right children of the parent at curr_i
-            left_i = self.__getLeftChildIndex(curr_i)
-            right_i = self.__getRightChildIndex(curr_i)
+        #running the heapify function to sort the heap appropriately
+        self.__heapify(0)
 
-            # if a left child exists and it's data is smaller than the parent's, we swap them and set the curr_i to the old left_i
-            if ((self.array[left_i] is not None) and (self.array[left_i] < self.array[curr_i])):
-                self.__swap(curr_i, left_i)
-                curr_i = left_i
-            # if a left child doesnt exist and a right child exists and it's data is smaller than the parent's, we swap them and set the curr_i to the old right_i
-            elif((self.array[right_i] is not None) and (self.array[right_i] < self.array[curr_i])):
-                self.__swap(curr_i, right_i)
-                curr_i = right_i
-            # if for the parent at curr_i no child exists with a value lower than the parent's value, we are done
-            else:
-                done = True
         return data
 
     def peek(self) -> int: 
         """
-        A method to see the smallest value (root) in the heap without removing it
+        A method that returns the smallest value (root) in the heap without removing it
 
         Returns:
             int: the smallest value in the heap
@@ -158,7 +185,7 @@ class PriorityQueue:
         else:
             raise RuntimeError("Trying to peek from an empty priority queue")
         
-    def size(self) -> int:
+    def getSize(self) -> int:
         """
         A method that returns the number of elements inside the heap
 
