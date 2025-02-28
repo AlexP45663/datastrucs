@@ -6,6 +6,8 @@ def custom_min(list,check):
         check = check
     closest = list[0]
     
+    if(check < 0):
+        return check*-1
     for val in list:
          if abs (check- val) < abs (check - closest):
             closest= val
@@ -23,7 +25,8 @@ def twoDarrayEmpty(list):
 
 
 def sstf_elevator_system(requests, start_floor, capacity):
-    current_floor =  -1
+    current_floor =  start_floor-1
+    current_floor= current_floor*-1
     total_seek_time = 0
     seek_sequence = []
     elevator = []  
@@ -39,7 +42,7 @@ def sstf_elevator_system(requests, start_floor, capacity):
     floor_requests = []
     for i in range(len(requests)):
         adjusted_requests = []
-        for target in requests[i]:
+        for target in requests[i]:  
             adjusted_floor = max(target - 1, 0)  
             adjusted_requests.append(adjusted_floor)
         floor_requests.append(adjusted_requests)
@@ -79,7 +82,7 @@ def sstf_elevator_system(requests, start_floor, capacity):
         possible_stops = sort_by_closest(possible_stops,current_floor)
         # scan elements 
         
-        if(Up == False and dropOff == 0):#Scan Down  Needs to drop off everyon  before it goes up or down, 
+        if(Up == False ):#Scan Down  Needs to drop off everyon  before it goes up or down, 
             #this is to prevent areas getting isolated while the elevator isnt full
             
             lower_floors = []
@@ -94,7 +97,7 @@ def sstf_elevator_system(requests, start_floor, capacity):
                 Up = True
                 closest_stop = custom_min(possible_stops,current_floor)
  
-        elif(Up == True and dropOff == 0): #Scan Up
+        elif(Up == True ): #Scan Up
             higher_floors =[]
             for i in possible_stops:
                 if i> current_floor:
@@ -118,7 +121,7 @@ def sstf_elevator_system(requests, start_floor, capacity):
         else:
             total_seek_time# first floor, so it wont move, 
         current_floor = closest_stop
-
+ 
         #Dropping passengers off
         if closest_stop in elevator:
             temp = []
@@ -136,9 +139,18 @@ def sstf_elevator_system(requests, start_floor, capacity):
         #picks up passengers if theres space in elevator 
         if len(elevator) < capacity and floor_requests[current_floor]:
             while len(elevator) < capacity and floor_requests[current_floor]:
-                nearest_request = custom_min(floor_requests[current_floor],current_floor)
-                floor_requests[current_floor].remove(nearest_request)
-                elevator.append(nearest_request)
+                try:
+                    for i in elevator:
+                        if i in floor_requests[current_floor]:
+                            elevator.append(i)
+                            floor_requests[current_floor].remove(i)
+
+                except:
+                    print()
+                if len(elevator) < capacity and floor_requests[current_floor]:
+                    nearest_request = custom_min(floor_requests[current_floor],current_floor)
+                    floor_requests[current_floor].remove(nearest_request)
+                    elevator.append(nearest_request)
                 # adding people to the elevator 
             print(f"Picked up at {current_floor + 1}")  # Convert back to 1-based
 
@@ -170,7 +182,7 @@ if __name__ == "__main__":
     requests = ReadforSSTFVerson.read_input()
     capacity = Read_input_python.read_input()[0]
 
-    
+    # code for writing to file 
     sequence, total_time = sstf_elevator_system(requests, start_floor, capacity)
     print("\nSeek Sequence:", sequence)
     print("Total Seek Time:", total_time)
