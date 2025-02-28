@@ -2,7 +2,6 @@ from Read_input_python import read_input
 from PriorityQueue import PriorityQueue
 from SCAN import isEmpty
 
-
 def requestsInDirection(floor: int, direction:str, requests:list) -> bool:
     """
     Checks if there are any requests left from a given floor in a given direction

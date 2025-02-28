@@ -3,7 +3,6 @@ from PriorityQueue import PriorityQueue
 
 
 
-
 def isEmpty(pList: list) -> bool:
     """ 
     Checks whether all the queues inside of a list of queues have more than one value (meaning there are no more requests)
