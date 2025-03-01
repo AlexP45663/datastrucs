@@ -1,0 +1,30 @@
+FUNCTION requestsInDirection(integer currentFloor, string diection, list requests)
+    
+    found = FALSE
+    IF direction == "up" THEN
+
+        LOOP WHILE floor < CALL requests.length() AND found == FALSE 
+
+            IF CALL requests[currentFloor][0].size() + CALL requests[currentFloor][1].size() > 0 THEN
+
+                    found = True
+                    END WHILE
+            END IF
+            currentFloor = currentFloor + 1
+        END WHILE
+
+    ELSE
+        LOOP WHILE floor >= 0 AND found == FALSE 
+
+            IF CALL requests[currentFloor][0].size() + CALL requests[currentFloor][1].size() > 0 THEN
+
+                    found = True
+                    END WHILE
+            END IF
+            currentFloor = currentFloor - 1
+        END WHILE
+
+    RETURN found
+    
+END FUNCTION
+

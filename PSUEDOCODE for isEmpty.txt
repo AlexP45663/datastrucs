@@ -1,0 +1,14 @@
+FUNCTION isEmpty(list requests) 
+
+    empty = TRUE
+    LOOP floor from 0 to CALL requests.length() - 1
+
+        IF CALL requests[floor][0].size() + CALL requests[floor][1].size() > 0 THEN
+
+            empty = FALSE
+        END IF
+    END FOR
+
+    RETURN empty
+
+END FUNCTION

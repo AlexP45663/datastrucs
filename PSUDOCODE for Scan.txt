@@ -1,59 +1,75 @@
-IMPORT the necessary functions
-INCREASE the reucrisonlimit for python
+capacity, requests = CALL read_input
+lift = CALL PriorityQueue(capacity)
+floors = CALL requests.length()
+currentFloor = 0
+floorsTraversed = 0
+direction = "up" 
+
+LOOP WHILE (CALL isEmpty(requests) == FALSE) AND (CALL lift.size() > 0)
+
+    done = FALSE
+    LOOP WHILE NOT done
+
+        IF CALL lift.size() > 0 THEN
+
+            nextfloor = absolute value of CALL lift.peek()
+            IF nextfloor == currentFloor + 1 THEN
+
+                CALL lift.pop()
+            ELSE
+
+                done = TRUE
+            END IF 
+        ELSE
+
+            done = TRUE
+        END IF 
+    END WHILE
+
+    done = FALSE
+    LOOP WHILE (done == FALSE) AND (CALL lift.size() < capacity)
+
+        IF (direction == "up") AND (CALL requests[currentFloor][0].size() > 0) THEN
+            
+            request = CALL requests[currentFloor][0].pop()
+            CALL lift.push(request)
+
+        ELSE
+
+            IF (direction == "down") AND (CALL requests[currentFloor][1].size() > 0) THEN
+            
+                request = CALL requests[currentFloor][1].pop()
+                CALL lift.push(request)
+
+            ELSE
+                done = TRUE
+            
+            END IF
+        END IF
+    END WHILE
 
 
-DEFINE the isEmpty function to take in the list of queues representing the floors 
-    As a default set the emptyy varible to True 
-    FOR loop though the floors in the list of queues 
-        IF the  length of the floor is greater than 0 then this means that there are requests on that floor 
-        SET  the empty variable to False
-    RETURN the boolean version of Empty
+    IF direction == "up" THEN
 
+        currentFloor = currentFloor + 1
+        IF currentFloor == floors THEN
 
-DEFINE the scan function, take in the current floor number as an integer, take in the lift capacity as an integer, take in the direction the lift is heading, take in requests which is the people wiating on that floor as a list and take in listQueue, being all of the requests
-    PRINT the current floor, the number of passengers in the list and the number of people waiting at the current floor 
+            direction = "down"
+            currentFloor = currentFloor - 1
+        END IF
 
-    IF the current floor requests is empty and the liftQueue is empty then it means that the lift has completed its job 
+    ELSE:
 
-    ELSE 
-        IF the direction is up  then the lift will step by +1 to the higher floor
-        ELSE it will step -1 to the lower floor
+        currentFloor = currentFloor - 1
+        IF currentFloor == -1 THEN
+            
+            direction = "up"
+            currentFloor = 0
+        END IF
+    END IF
 
-        INITALIZE  the offcount vairable and set it to 0
-        INITALIZE done to FALSE
+    floorsTraversed = floorsTraversed + 1
 
-        WHILE the people in the lift are checked against whether they are getting off at the next 
-            IF the liftQueue is not empty 
-                gets the absolute value of the next personin the lift queues destionation due to downward values being stored as negatives
-                IF next floor is equal to the one which the person wants to get out at 
-                    using pop remove the person form lift queue and increase the off count by one 
-                ELSE set done to TRUE as all the passengarrs have been checked
+END WHILE
 
-        INITALIZE noRequests as FALSE 
-        INITALIZE oncount to 0
-        WHILE to capacity of the lift is less than its max cappacity and there are requests that still haven't been furfilled
-
-            IF the number of requests on the current for is 0 then set noRequests to True as that floor has been attented to 
-
-            ELSE 
-                IF the current direction is up 
-                    Use POP to get the next request at the floor the lift is currently on
-                    IF the request is less than 0, then it means that it is a floor going down, as the lift is moing up add this back into the reuqests queue
-                    ELSE it means that the request is on the direction of the lift path so push the request ontop of the request heap and increment the oncout by one 
-                ELSE it means the lift is heading down 
-                    POP the next request from the left as down requests are added to the start of the queue
-                    IF the current request is greater than one, then there will be not more down requests on this floor
-                        Add the request back to the list and set noRequest to True 
-                    ELSE it means that the request is on the direction of the lift path so push the request ontop of the request heap and increment the oncout by one 
-
-            INCREMENT the nextfloor by the step variable 
-            set the number of floors to be the length of the reuqets that we have 
-
-
-            IF the next floor is -1 then we know that we have reached the ground floor and so set the next floor to 0 and the direction to up 
-            ELSE we know that we are at the top of the building so be set the next floor to the number of floors -1 and the diection to down 
-
-
-    INITALIZE the lift array and turn it tinot a heap   
-    Read in the sizeo f the lift and requests for the given lift  
-    Call the scan function and pass in the starting floor, direction, requests and the lift heap
+OUTPUT floorsTraversed

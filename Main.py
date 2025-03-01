@@ -14,32 +14,29 @@ for i in range(50):
     call(["python", "sstf.py"])
    
     f = open("Results.txt", "r")
-    str = f.readline()
-    str = str.split("\n")
-    str = str[0]
-    list =str.split(",")
+    str = f.readline().strip()
+    vals = str.split(",")
     f.close()    
-    Scores.append(list)
+    Scores.append(vals)
 F =0
 P =0
 X =0
 f = open("Results.txt", "w")
-f.write("SCAN    , LOOK    ,SSTF    \n")
+f.write("SCAN    , LOOK    ,SSTF, Capacity, Floors, BEST   \n")
 
 for i in Scores:
     for j in i:
         f.write(f"{j}  ")
     try:
-        if(i[0]<i[2]): 
-            f.write("F")
-            F=F+1
-        elif(i[0]>=i[2]):
-            if(i[1]>i[2]):  
-                f.write("P")
-                P=P+1
-            else:
-                f.write("X")
-                X=X+1
+        if((i[0]<i[1]) and (i[0]<i[2])): 
+            f.write("SCAN")
+            F+=1
+        elif(i[1]<i[0]) and (i[1]<i[2]): 
+            f.write("LOOK")
+            F+=1
+        else:
+            f.write("SSTF")
+            P+=1
         f.write(f"\n")
     except:
         f.write("?")
