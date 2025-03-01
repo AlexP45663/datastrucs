@@ -141,7 +141,7 @@ def sstf_elevator_system(requests, start_floor, capacity):
             print(f"Dropping off {len(departing_passengers)} at floor {closest_stop + 1}")  # Convert back to 1-based for display
 
         #picks up passengers if theres space in elevator 
-        if len(elevator) < capacity and floor_requests[current_floor] and dropOff ==0:
+        if len(elevator) < capacity and floor_requests[current_floor]:# and dropOff ==0:
             while len(elevator) < capacity and floor_requests[current_floor]:
                 try:
                     for i in elevator:
