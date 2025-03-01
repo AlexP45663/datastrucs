@@ -2,7 +2,7 @@ import LOOK,SCAN,sstf
 import create_input_file
 Scores = []
 import validation
-for i in range(50):# number of times it repeats 
+for i in range(20):# number of times it repeats 
     
     f = open("Results.txt","w")
     pass#clearing the file
@@ -24,11 +24,11 @@ P =0#used when sstf is better than scan and look
 X =0#used when sstf is better than scan but not look 
 
 f = open("Results.txt", "w")# writing complete results to file 
-f.write("SCAN    , LOOK    ,SSTF, Capacity, Floors, BEST   \n")# columns 
+f.write("SCAN ,LOOK ,SSTF, Capacity, Floors, BEST\n")# columns 
 
 for i in Scores:
     for j in i:
-        f.write(f"{j}  ")# write scores
+        f.write(f"{j} ")# write scores
     try:
         if((i[0]<i[1]) and (i[0]<i[2])): 
             f.write("SCAN")# scan is better than sstf

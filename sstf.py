@@ -192,5 +192,5 @@ if __name__ == "__main__":
     print("Total Seek Time:", total_time)
     x= total_time
     f = open("Results.txt", "a")
-    f.writelines(f"{x},         {capacity},        {len(requests)}\n")
+    f.writelines(f"{x},{capacity},{len(requests)}\n")
     f.close()    

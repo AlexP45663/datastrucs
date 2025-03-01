@@ -22,7 +22,8 @@ def validateInput(filname: str = "input.txt") -> bool:
                     return True
             
         except:
-            raise RuntimeError("your number of floors/capacity line is not formatted properly")
+            return False
+            #raise RuntimeError("your number of floors/capacity line is not formatted properly")
         
     
 validateInput()
