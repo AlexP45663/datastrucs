@@ -110,5 +110,9 @@ if __name__ == "__main__":
    
     
     print("floors traversed: " , floors_traversed)
+    f = open("Results.txt", "a")
+    f.writelines(f"{floors_traversed},         {capacity},        {len(requests)}\n")
+    f.close()  
+    
 
         
