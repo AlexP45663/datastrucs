@@ -9,7 +9,7 @@ class Node:
     """
   
 
-    def __init__(self, pData):
+    def __init__(self, pData: int):
         self.data = pData
         self.nextNode = None
         self.lastNode = None
