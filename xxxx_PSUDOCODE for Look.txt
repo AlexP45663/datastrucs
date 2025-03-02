@@ -1,0 +1,93 @@
+capacity, requests = CALL read_input
+lift = CALL PriorityQueue(capacity)
+floors = CALL requests.length()
+currentFloor = 0
+floorsTraversed = 0
+direction = "up" 
+
+LOOP WHILE (CALL isEmpty(requests) == FALSE) AND (CALL lift.size() > 0)
+
+    done = FALSE
+    LOOP WHILE NOT done
+
+        IF CALL lift.size() > 0 THEN
+
+            nextfloor = absolute value of CALL lift.peek()
+            IF nextfloor == currentFloor + 1 THEN
+
+                CALL lift.pop()
+            ELSE
+
+                done = TRUE
+            END IF 
+        ELSE
+
+            done = TRUE
+        END IF 
+    END WHILE
+
+    done = FALSE
+    LOOP WHILE (done == FALSE) AND (CALL lift.size() < capacity)
+
+        IF (direction == "up") AND (CALL requests[currentFloor][0].size() > 0) THEN
+            
+            request = CALL requests[currentFloor][0].pop()
+            CALL lift.push(request)
+
+        ELSE
+
+            IF (direction == "down") AND (CALL requests[currentFloor][1].size() > 0) THEN
+            
+                request = CALL requests[currentFloor][1].pop()
+                CALL lift.push(request)
+
+            ELSE
+                done = TRUE
+            
+            END IF
+        END IF
+    END WHILE
+
+
+    IF direction == "up" THEN
+
+        currentFloor = currentFloor + 1
+        IF currentFloor == floors THEN
+
+            direction = "down"
+            currentFloor = currentFloor - 1
+        END IF
+
+    ELSE:
+
+        currentFloor = currentFloor - 1
+        IF currentFloor == -1 THEN
+            
+            direction = "up"
+            currentFloor = 0
+        END IF
+    END IF
+
+
+    IF CALL lift.size() == 0 THEN
+        
+        IF CALL requestsInDirection(currentFloor, direction, requests) == FALSE THEN
+
+            IF direction == "up" THEN 
+
+                direction = "down"
+            
+            ELSE: 
+
+                direction = "up"
+            END IF
+        END IF
+    END IF
+            
+        
+
+    floorsTraversed = floorsTraversed + 1
+
+END WHILE
+
+OUTPUT floorsTraversed

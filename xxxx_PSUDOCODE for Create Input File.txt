@@ -1,0 +1,18 @@
+
+DEFINE create input file 
+    RANDOM generate the number of floors from 1 to 100
+    RANDOM generate the capacity of the lift from 4 to 20
+
+    WRITE to the input.txt 
+        add in the floors and capacity of the lift
+
+        FOR in the range of the number of floors
+            INITALIZE the requests array 
+            RANDOM generate the number of requests from 0 to 20 for each floor 
+            FOR in range the number of requests 
+                RANDOM generate the floor the request is going to 
+                WHILE amke sure that the request is not to the same floor as the one it is already one 
+                    RANDOM generate the floor the request is going to 
+                APPEND the request to the requestss array 
+                WRITE the requests to input file 
+    CALL create input file 
