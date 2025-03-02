@@ -55,7 +55,7 @@ def piechart():
     plt.savefig("x_Pass_proportions.png")
 
 
-#compareFloors()
-#compareCapacity()
+compareFloors()
+compareCapacity()
 piechart()
 
