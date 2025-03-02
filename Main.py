@@ -23,7 +23,7 @@ P =0#used when sstf is better than scan and look
 X =0#used when sstf is better than scan but not look 
 
 f = open("Results.txt", "w")# writing complete results to file 
-f.write("SCAN ,LOOK ,SSTF, Capacity, Floors, BEST\n")# columns 
+f.write("SCAN ,LOOK ,MYLIFT, Capacity, Floors, BEST\n")# columns 
 
 for i in Scores:
     for j in i:
@@ -36,7 +36,7 @@ for i in Scores:
             f.write("LOOK")# look is better than sstf
             F+=1
         else:
-            f.write("SSTF")#sstf is best 
+            f.write("MYLIFT")#sstf is best 
             P+=1
         f.write(f"\n")
     except:
