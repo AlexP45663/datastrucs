@@ -11,7 +11,7 @@ for i in range(20):# number of times it repeats
         from subprocess import call# running each and every file
         call(["python", "SCAN.py"])
         call(["python", "LOOK.py"])
-        call(["python", "sstf.py"])
+        call(["python", "MYLIFT.py"])
     
         f = open("Results.txt", "r")# writing results to file
         str = f.readline().strip()
