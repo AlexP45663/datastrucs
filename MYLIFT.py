@@ -96,8 +96,7 @@ def sstf_elevator_system(requests, start_floor, capacity):
         #Here when choosing what floor to move to, it takes heavy influence from LOOK and SCAN 
         #only moving certian directions until conditions are met 
         
-        if(Up == False ):#Scan Down Needs to drop off everyone  before it goes up or down, 
-            #this is to prevent areas getting isolated while the elevator isnt full
+        if(Up == False and dropOff== 0):# The dropoff here 
             
             lower_floors = []
             for i in possible_stops:
@@ -111,7 +110,7 @@ def sstf_elevator_system(requests, start_floor, capacity):
                 Up = True
                 closest_stop = custom_min(possible_stops,current_floor)
  
-        elif(Up == True ): #Scan Up
+        elif(Up == True and dropOff ==0 ): #Scan Up
             higher_floors =[]
             for i in possible_stops:
                 if i> current_floor:
