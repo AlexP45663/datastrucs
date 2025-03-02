@@ -1,12 +1,12 @@
 
 def custom_min(list,check):
-    try:
+    try:#so it doesn't go to the same floor
         list.remove(check)
     except:
         check = check
     closest = list[0]
     
-    if(check == -start_floor):
+    if(check == -start_floor):# for the start floor 
         check = check*-1
         check = check-1
         return check
@@ -33,6 +33,7 @@ def sstf_elevator_system(requests, start_floor, capacity):
     seek_sequence = []
     elevator = []  
     dropOff = 0
+    #testing variables 
     Upcount =0
     DownCount = 0
     elsecount =0
@@ -82,8 +83,7 @@ def sstf_elevator_system(requests, start_floor, capacity):
 
         if not possible_stops:
            break  
-        elevator = sort_by_closest(elevator,current_floor)
-        possible_stops = sort_by_closest(possible_stops,current_floor)
+        
         # scan elements 
         
         if(Up == False ):#Scan Down  Needs to drop off everyon  before it goes up or down, 
