@@ -94,7 +94,7 @@ def sstf_elevator_system(requests, start_floor, capacity):
                 if i< current_floor:
                     lower_floors.append(i)
             if lower_floors:   
-                Upcount= Upcount+1
+                DownCount = DownCount+1
                 closest_stop = custom_min(lower_floors,current_floor)
             else:
                
@@ -107,7 +107,7 @@ def sstf_elevator_system(requests, start_floor, capacity):
                 if i> current_floor:
                     higher_floors.append(i)
             if higher_floors: 
-                DownCount = DownCount+1
+                Upcount = Upcount+1
                 closest_stop = custom_min(higher_floors,current_floor)
             else:
                
