@@ -1,11 +1,11 @@
 import random
 
-def create_input_file(): 
+def createInputFile(): 
     #Generating a random number of floors and capacity
     floors = random.randint(1, 100) 
     capacity = random.randint(4, 20) 
     #Creating a new file 
-    with open("input.txt", "w") as file:
+    with open("Input.txt", "w") as file:
         file.write("# Number of Floors, Capacity\n")
         file.write(f"{floors}, {capacity}\n")
         file.write("\n# Floor Requests\n")
@@ -25,7 +25,7 @@ def create_input_file():
             line = f"{i + 1}:" + ",".join(map(str, requests)) + "\n"
             file.write(line)
 
-create_input_file()
+createInputFile()
 
   
 

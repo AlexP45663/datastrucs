@@ -1,7 +1,7 @@
 from Queue import Queue
 
 
-def read_input() -> [int, list]:
+def readInput() -> [int, list]:
     """
     a function that reads a text file formatted to the specifications and creates a list of lists of queues for each floor, as well as the capacity of the elevator
 
@@ -9,7 +9,7 @@ def read_input() -> [int, list]:
         list[list[Queue, Queue]]: the list of requests for each floor
         int: the capacity of the elevator
     """
-    with open("input.txt", "r") as input: # reads in the input file
+    with open("Input.txt", "r") as input: # reads in the input file
         lines = input.readlines()
         floors_cap = lines[1].strip().split(",")# splits line 2 into the number of floors and the capcaity
         floors = int(floors_cap[0])

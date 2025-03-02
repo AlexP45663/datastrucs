@@ -1,4 +1,4 @@
-from Read_input_python import read_input
+from ReadInput import readInput
 from PriorityQueue import PriorityQueue
 
 
@@ -23,7 +23,7 @@ def isEmpty(pList: list) -> bool:
     
 if __name__ == "__main__":
     
-    capacity, requests = read_input()
+    capacity, requests = readInput()
     liftQueue= PriorityQueue(capacity)
     nFloors = len(requests)
     curr_floor = 0
@@ -110,8 +110,9 @@ if __name__ == "__main__":
    
     
     print("floors traversed: " , floors_traversed)
-    f = open("Results.txt", "a")
-    f.writelines(f"{floors_traversed},         {capacity},        {len(requests)}\n")
+    x= floors_traversed
+    f = open("Results.txt", "w")
+    f.writelines(f"{x},")
     f.close()  
     
 

@@ -132,9 +132,9 @@ requests = [
 
 start_floor = 1 # Start at floor 3 (1-based)
 capacity = 3  # Maximum capacity of the elevator
-import ReadforSSTFVerson,Read_input_python
-requests = ReadforSSTFVerson.read_input()
-capacity = Read_input_python.read_input()[0]
+import ReadforMYLIFT,ReadInput
+requests = ReadforMYLIFT.readInput()
+capacity = ReadInput.readInput()[0]
 print()
 sequence, total_time = sstf_elevator_system(requests, start_floor, capacity)
 print("\nSeek Sequence:", sequence)

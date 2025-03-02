@@ -1,4 +1,4 @@
-def validateInput(filname: str = "input.txt") -> bool:
+def validateInput(filname: str = "Input.txt") -> bool:
     with open(filname) as f:
         lines = f.readlines()
         try:
@@ -10,19 +10,20 @@ def validateInput(filname: str = "input.txt") -> bool:
                 line = line[0:len(line)-1]
                 line = line.split(",")
                 for x in line:
-                    allfloors.append(int(x))
+                    if x.strip(): 
+                        allfloors.append(int(x))
 
                 valid = True
                 for x in allfloors:
                     if x > int(numfloors):
                         valid = False
                 if(not valid):
-                    raise RuntimeError("your floor numbers exceed the number of floors")
+                    raise RuntimeError("Your floor numbers exceed the number of floors")
                 else:
                     return True
             
         except:
-            raise RuntimeError("your number of floors/capacity line is not formatted properly")
+            raise RuntimeError("Your number of floors/capacity line is not formatted properly")
         
     
 validateInput()

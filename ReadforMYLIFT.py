@@ -1,5 +1,5 @@
-def read_input():
-    with open("input.txt", "r") as input: # reads in the input file
+def readInput():
+    with open("Input.txt", "r") as input: # reads in the input file
         lines = input.readlines()
         floors_cap = lines[1].strip().split(",")# splits line 2 into the number of floors and the capcaity
         floors = int(floors_cap[0])
@@ -24,7 +24,7 @@ def read_input():
 
 
 
-requests = read_input()
+requests = readInput()
 Currentfloor = 0
 Up = True
 for i in requests:

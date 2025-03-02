@@ -182,9 +182,9 @@ def sstf_elevator_system(requests, start_floor, capacity):
 if __name__ == "__main__":
 
     start_floor = 1 
-    import ReadforSSTFVerson,Read_input_python
-    requests = ReadforSSTFVerson.read_input()
-    capacity = Read_input_python.read_input()[0]
+    import ReadforMYLIFT,ReadInput
+    requests = ReadforMYLIFT.readInput()
+    capacity = ReadInput.readInput()[0]
 
     # code for writing to file 
     sequence, total_time = sstf_elevator_system(requests, start_floor, capacity)
