@@ -13,8 +13,10 @@ def custom_min(list,check):
         list.remove(check)
     except:
         check = check
-    closest = list[0]
-    
+    try:
+        closest = list[0]
+    except:
+        return check 
     if(check == -start_floor):# for the start floor 
         check = check*-1
         check = check-1
@@ -69,7 +71,7 @@ def sstf_elevator_system(requests, start_floor, capacity):
                 if floor not in possible_stops:
                     possible_stops.append(floor)
             dropOff = capacity + capacity
-        elif dropOff > capacity:# the drop off counter is to prevent people being in the elevator for a long time, so it prioritises
+        elif dropOff > capacity and capacity>0:# the drop off counter is to prevent people being in the elevator for a long time, so it prioritises
             # drop offs after the max has been reached, this doesnt stop people from getting on however 
             possible_stops = []
             x2 =x2+1
@@ -78,7 +80,16 @@ def sstf_elevator_system(requests, start_floor, capacity):
                     possible_stops.append(floor)
             dropOff = dropOff-1
             if(len(elevator) ==0 ):
-                print("x")
+                dropOff = 0
+                x3=x3+1
+                possible_stops = []
+                for floor in elevator:  
+                    if floor not in possible_stops:
+                        possible_stops.append(floor)
+                for target in range(len(floor_requests)): 
+                    if target not in possible_stops:
+                        if(len(floor_requests[target])>0): # only non empty floors will be added
+                            possible_stops.append(target)       
         else:# when there is room for picking people up, it adds floors that the people in the elevator dont need to go to,
             dropOff = 0
             x3=x3+1
@@ -86,13 +97,13 @@ def sstf_elevator_system(requests, start_floor, capacity):
             for floor in elevator:  
                 if floor not in possible_stops:
                     possible_stops.append(floor)
-            for target in range(len(floor_requests)-1): 
+            for target in range(len(floor_requests)): 
                 if target not in possible_stops:
                     if(len(floor_requests[target])>0): # only non empty floors will be added
                         possible_stops.append(target)
         
         if not possible_stops:
-           break  
+            break  
         #Here when choosing what floor to move to, it takes heavy influence from LOOK and SCAN 
         #only moving certian directions until conditions are met 
         
@@ -195,7 +206,6 @@ if __name__ == "__main__":
     import ReadforMYLIFT,ReadInput
     requests = ReadforMYLIFT.readInput()
     capacity = ReadInput.readInput()[0]
-
     # code for writing to file 
     sequence, total_time = sstf_elevator_system(requests, start_floor, capacity)
     print("\nSeek Sequence:", sequence)

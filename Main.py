@@ -32,7 +32,7 @@ for i in Scores:
         if((i[0]<i[1]) and (i[0]<i[2])): 
             f.write("SCAN")# scan is better than sstf
             F+=1
-        elif(i[1]<i[0]) and (i[1]<i[2]): 
+        elif(i[1]>i[0]) and (i[1]<i[2]): 
             f.write("LOOK")# look is better than sstf
             F+=1
         else:
