@@ -143,5 +143,6 @@ if __name__ == "__main__":
     
     print("floors traversed: " , floors_traversed)
     f = open("Results.txt", "a")
-    f.writelines(f"{floors_traversed},")
+    x = floors_traversed
+    f.writelines(f"{x},")
     f.close() 
