@@ -1,14 +1,13 @@
-import LOOK,SCAN,sstf
-import create_input_file
+import CreateInputFile
 Scores = []
-import validation
+import Validation
 for i in range(20):# number of times it repeats 
     
     f = open("Results.txt","w")
     pass#clearing the file
     f.close
-    create_input_file.create_input_file()# new inputs
-    if(validation.validateInput()):   
+    CreateInputFile.createInputFile()# new inputs
+    if(Validation.validateInput()):   
         from subprocess import call# running each and every file
         call(["python", "SCAN.py"])
         call(["python", "LOOK.py"])

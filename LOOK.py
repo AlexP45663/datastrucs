@@ -1,4 +1,4 @@
-from Read_input_python import read_input
+from ReadInput import readInput
 from PriorityQueue import PriorityQueue
 from SCAN import isEmpty
 
@@ -42,7 +42,7 @@ def requestsInDirection(floor: int, direction:str, requests:list) -> bool:
 
 if __name__ == "__main__":
     
-    capacity, requests = read_input()
+    capacity, requests = readInput()
     liftQueue= PriorityQueue(capacity)
     nFloors = len(requests)
     curr_floor = 0
