@@ -1,7 +1,7 @@
 import CreateInputFile
 Scores = []
 import Validation
-for i in range(20):# number of times it repeats 
+for i in range(100):# number of times it repeats 
     
     f = open("Results.txt","w")
     pass#clearing the file
